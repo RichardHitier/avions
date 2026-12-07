@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Avions</title>
+<style>
+:root{--sky:#0b2545;--sky2:#13315c;--blue:#1d6fd8;--sun:#f4a259;--paper:#f6f8fb;--ink:#1b2430;--mute:#5d6b7e;--line:#dfe5ee}
+html{background:#0b2545}
+*{box-sizing:border-box;margin:0;padding:0}
+body{max-width:1440px;margin:0 auto;font-family:"DejaVu Sans",sans-serif;background:var(--paper);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 64px;background:var(--sky);color:#fff}
+.logo{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:24px;letter-spacing:.5px}
+.logo small{display:block;font-weight:normal;font-size:12px;opacity:.7;letter-spacing:1px}
+nav a{color:#cfe0f5;text-decoration:none;margin-left:32px;font-size:15px}
+nav a.gh{background:#fff;color:var(--sky);padding:8px 16px;border-radius:20px;font-weight:bold}
+.hero{position:relative;height:420px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 45%,#3e7cb1 80%,var(--sun) 130%);color:#fff;overflow:hidden;padding:70px 64px}
+.hero h1{font-size:54px;line-height:1.1;max-width:640px}
+.hero p{margin-top:16px;font-size:19px;opacity:.85;max-width:560px}
+.search{margin-top:34px;display:flex;width:620px;background:#fff;border-radius:40px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.search span{flex:1;padding:14px 22px;color:#8a97a8;font-size:16px}
+.search b{background:var(--sun);color:var(--sky);padding:14px 28px;border-radius:34px}
+.hero .plane{position:absolute;right:60px;top:70px;width:620px;opacity:.95}
+.cloud{position:absolute;background:rgba(255,255,255,.12);border-radius:60px}
+.stats{display:flex;gap:28px;margin-top:22px;font-size:14px;opacity:.85}
+.stats b{font-size:18px;color:var(--sun)}
+main{padding:44px 64px}
+h2{font-size:26px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:14px;color:var(--blue);font-weight:normal;text-decoration:none}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:46px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.cat svg{width:100%;height:56px}
+.cat div{margin-top:10px;font-weight:bold;font-size:15px}
+.cat small{color:var(--mute);font-size:12px}
+.row{display:grid;grid-template-columns:1.15fr 2fr;gap:28px;margin-bottom:46px}
+.day{background:var(--sky);color:#fff;border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.tag{display:inline-block;background:var(--sun);color:var(--sky);font-size:12px;font-weight:bold;padding:4px 10px;border-radius:10px;letter-spacing:1px}
+.day h3{font-size:34px;margin:14px 0 4px}
+.day .sub{opacity:.75;font-size:14px}
+.day svg{width:100%;height:150px;margin:14px 0}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:12px;opacity:.95}
+.spec b{display:block;font-size:17px;margin-top:2px;color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .img{height:112px;background:linear-gradient(180deg,#dcebfb,#f3f8fe);display:flex;align-items:center;justify-content:center}
+.card .img svg{height:80px;width:85%}
+.card .body{padding:12px 14px}
+.card b{font-size:16px}
+.card p{font-size:12px;color:var(--mute);margin-top:4px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:8px;background:#e8f0fb;color:var(--blue);margin-top:8px}
+.timeline{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 30px;margin-bottom:46px}
+.tl{position:relative;display:flex;justify-content:space-between;margin-top:14px;padding-top:26px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:34px;height:4px;background:linear-gradient(90deg,#c9d6e6,var(--blue),var(--sun));border-radius:2px}
+.tl div{position:relative;text-align:center;width:150px;font-size:12px;color:var(--mute)}
+.tl div:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--blue);margin:0 auto 10px}
+.tl b{display:block;color:var(--ink);font-size:16px}
+.contrib{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;background:linear-gradient(120deg,#fff4e8,#fde3c8);border-radius:18px;padding:30px 34px;margin-bottom:20px}
+.contrib h3{font-size:26px}
+.contrib p{margin-top:10px;color:#5a4a3a;font-size:15px;line-height:1.5}
+.btns{margin-top:18px;display:flex;gap:12px}
+.btn{padding:11px 20px;border-radius:24px;font-weight:bold;font-size:14px}
+.btn.dark{background:var(--ink);color:#fff}.btn.light{background:#fff;color:var(--ink);border:1px solid #e2c9a8}
+.crew{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.who{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:12px 16px}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff}
+.who small{display:block;color:var(--mute);font-size:12px}
+footer{background:var(--sky);color:#9fb3cc;padding:22px 64px;font-size:13px;display:flex;justify-content:space-between}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <!-- generic airliner, side view -->
+  <symbol id="liner" viewBox="0 0 300 100"><path d="M20 55 Q12 50 22 46 L230 42 Q275 42 288 52 Q280 60 232 60 L30 60 Z" fill="currentColor"/><path d="M40 47 L18 14 L36 14 L78 46Z M120 52 L175 92 L195 92 L165 52Z M30 58 L14 74 L28 74 L52 58Z" fill="currentColor"/><g fill="#fff" opacity=".55"><circle cx="250" cy="48" r="2.4"/><circle cx="240" cy="48" r="2.4"/><circle cx="230" cy="48" r="2.4"/><circle cx="210" cy="48" r="2.4"/><circle cx="200" cy="48" r="2.4"/><circle cx="190" cy="48" r="2.4"/><circle cx="180" cy="48" r="2.4"/><circle cx="160" cy="48" r="2.4"/><circle cx="150" cy="48" r="2.4"/><circle cx="140" cy="48" r="2.4"/><circle cx="120" cy="48" r="2.4"/><circle cx="110" cy="48" r="2.4"/></g></symbol>
+  <!-- delta-wing supersonic -->
+  <symbol id="delta" viewBox="0 0 300 100"><path d="M8 54 L60 50 L270 48 Q292 49 298 56 Q285 60 260 60 L60 60 Z" fill="currentColor"/><path d="M90 58 L230 58 L120 90 L95 90Z M40 50 L22 18 L38 18 L80 50Z" fill="currentColor"/></symbol>
+  <!-- fighter jet -->
+  <symbol id="fighter" viewBox="0 0 300 100"><path d="M20 52 L70 46 L240 46 Q285 48 298 54 Q282 60 240 60 L40 60 L20 58Z" fill="currentColor"/><path d="M200 46 Q215 34 240 44Z" fill="currentColor" opacity=".7"/><path d="M90 58 L190 58 L110 92 L90 92Z M30 48 L14 14 L32 14 L72 48Z M30 58 L20 74 L44 60Z" fill="currentColor"/></symbol>
+  <!-- WWII prop -->
+  <symbol id="prop" viewBox="0 0 300 100"><path d="M30 50 L230 44 Q262 44 270 50 L270 60 Q262 64 230 62 L40 58 Z" fill="currentColor"/><rect x="272" y="30" width="6" height="44" rx="3" fill="currentColor"/><path d="M170 46 Q185 30 215 44Z" fill="currentColor" opacity=".7"/><path d="M150 58 L220 58 L200 90 L160 90Z M30 50 L22 22 L44 22 L66 50Z" fill="currentColor"/></symbol>
+  <!-- biplane -->
+  <symbol id="biplane" viewBox="0 0 300 100"><rect x="80" y="22" width="150" height="8" rx="4" fill="currentColor"/><rect x="80" y="68" width="150" height="8" rx="4" fill="currentColor"/><path d="M40 48 L240 46 L262 52 L240 58 L40 56Z" fill="currentColor"/><path d="M110 30 L118 68 M200 30 L192 68" stroke="currentColor" stroke-width="4"/><path d="M40 48 L28 26 L48 26 L62 48Z" fill="currentColor"/><rect x="264" y="34" width="5" height="36" rx="2" fill="currentColor"/></symbol>
+  <!-- glider -->
+  <symbol id="glider" viewBox="0 0 300 100"><path d="M30 52 L240 48 Q268 48 278 54 Q266 60 240 58 L40 57Z" fill="currentColor"/><path d="M210 48 Q222 40 244 47Z" fill="currentColor" opacity=".7"/><path d="M40 52 L30 20 L46 20 L60 52Z" fill="currentColor"/><rect x="60" y="54" width="230" height="5" rx="2.5" fill="currentColor" transform="rotate(-2 175 56)"/></symbol>
+  <!-- helicopter -->
+  <symbol id="heli" viewBox="0 0 300 100"><rect x="60" y="20" width="200" height="5" rx="2.5" fill="currentColor"/><rect x="156" y="24" width="8" height="14" fill="currentColor"/><path d="M120 40 Q200 34 225 52 Q228 72 190 74 L130 74 Q110 70 110 56Z" fill="currentColor"/><path d="M115 52 L35 50 L35 58 L115 62Z" fill="currentColor"/><circle cx="32" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M130 82 L220 82 M150 74 L145 82 M200 74 L205 82" stroke="currentColor" stroke-width="4"/></symbol>
+  <!-- cargo high-wing -->
+  <symbol id="cargo" viewBox="0 0 300 100"><path d="M24 50 L60 42 L240 40 Q282 42 290 54 Q280 64 240 64 L60 62 L30 58Z" fill="currentColor"/><rect x="100" y="34" width="140" height="7" rx="3.5" fill="currentColor"/><path d="M40 46 L26 12 L46 12 L74 44Z" fill="currentColor"/><ellipse cx="160" cy="44" rx="14" ry="6" fill="currentColor"/><ellipse cx="200" cy="44" rx="14" ry="6" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+
+<header>
+ <div class="logo"><svg width="40" height="40" viewBox="0 0 300 100" style="color:#f4a259"><use href="#fighter"/></svg><div>AVIONS<small>L'ENCYCLOPÉDIE · avion.co-libri.org</small></div></div>
+ <nav><a>Explorer</a><a>Catégories</a><a>Frise du temps</a><a>Comparer</a><a>À propos</a><a class="gh">★ GitHub</a></nav>
+</header>
+
+<section class="hero">
+ <div class="cloud" style="width:260px;height:60px;left:720px;top:300px"></div>
+ <div class="cloud" style="width:180px;height:44px;left:1180px;top:340px"></div>
+ <div class="cloud" style="width:140px;height:36px;left:900px;top:40px"></div>
+ <h1>Tous les avions,<br>du Flyer au Rafale.</h1>
+ <p>Une encyclopédie libre écrite à quatre mains — un père, un fils, et quelques copilotes numériques.</p>
+ <div class="search"><span>🔍 Rechercher : Concorde, Spitfire, A380…</span><b>Décoller</b></div>
+ <div class="stats"><span><b>128</b> fiches</span><span><b>9</b> catégories</span><span><b>1903 → 2026</b></span><span><b>2</b> pilotes humains</span></div>
+ <svg class="plane" viewBox="0 0 300 100" style="color:#fff;transform:rotate(-6deg)"><use href="#liner"/></svg>
+</section>
+
+<main>
+ <h2>Catégories <a>Toutes les catégories →</a></h2>
+ <div class="cats">
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#1d6fd8"><use href="#fighter"/></svg><div>Chasseurs</div><small>24 fiches</small></div>
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#13315c"><use href="#liner"/></svg><div>Avions de ligne</div><small>31 fiches</small></div>
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#8a5a2b"><use href="#prop"/></svg><div>Guerre 1939-45</div><small>18 fiches</small></div>
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#6b4f9e"><use href="#biplane"/></svg><div>Pionniers</div><small>12 fiches</small></div>
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#2a8f6a"><use href="#heli"/></svg><div>Hélicoptères</div><small>15 fiches</small></div>
+  <div class="cat"><svg viewBox="0 0 300 100" style="color:#c0662b"><use href="#glider"/></svg><div>Planeurs</div><small>7 fiches</small></div>
+ </div>
+
+ <div class="row">
+  <div class="day">
+   <span class="tag">✈ AVION DU JOUR</span>
+   <h3>Concorde</h3>
+   <div class="sub">Aérospatiale / BAC · Avion de ligne supersonique · 1969</div>
+   <svg viewBox="0 0 300 100" style="color:#fff"><use href="#delta"/></svg>
+   <div class="spec">
+    <div>Vitesse max<b>Mach 2,04</b></div>
+    <div>Passagers<b>92 à 120</b></div>
+    <div>Paris → New York<b>≈ 3 h 30</b></div>
+    <div>Exemplaires<b>20</b></div>
+   </div>
+  </div>
+  <div>
+   <h2>Dernières fiches <a>Voir tout →</a></h2>
+   <div class="grid">
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#8a5a2b"><use href="#prop"/></svg></div><div class="body"><b>Supermarine Spitfire</b><p>Royaume-Uni · 1936 · chasseur</p><span class="pill">par Fiston</span></div></div>
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#13315c"><use href="#liner"/></svg></div><div class="body"><b>Airbus A380</b><p>Europe · 2005 · très gros porteur</p><span class="pill">par Papa</span></div></div>
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#1d6fd8"><use href="#fighter"/></svg></div><div class="body"><b>Dassault Rafale</b><p>France · 1986 · multirôle</p><span class="pill">par Fiston + Codex</span></div></div>
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#6b4f9e"><use href="#biplane"/></svg></div><div class="body"><b>Wright Flyer</b><p>États-Unis · 1903 · pionnier</p><span class="pill">par Papa + Claude</span></div></div>
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#333"><use href="#delta"/></svg></div><div class="body"><b>Lockheed SR-71</b><p>États-Unis · 1964 · reconnaissance</p><span class="pill">par Fiston</span></div></div>
+    <div class="card"><div class="img"><svg viewBox="0 0 300 100" style="color:#4a6b3a"><use href="#cargo"/></svg></div><div class="body"><b>Airbus A400M</b><p>Europe · 2009 · transport militaire</p><span class="pill">par Fiston + Copilot</span></div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="timeline">
+  <h2>Frise de l'aviation <a>Ouvrir la frise complète →</a></h2>
+  <div class="tl">
+   <div><b>1903</b>Wright Flyer, premier vol motorisé</div>
+   <div><b>1927</b>Lindbergh traverse l'Atlantique</div>
+   <div><b>1947</b>Bell X-1 passe le mur du son</div>
+   <div><b>1969</b>Premiers vols du 747 et du Concorde</div>
+   <div><b>2005</b>Premier vol de l'A380</div>
+   <div><b>2026</b>Et la suite… à vous d'écrire !</div>
+  </div>
+ </div>
+
+ <div class="contrib">
+  <div>
+   <h3>Un projet père-fils, ouvert à tous 🛠</h3>
+   <p>Chaque avion est une fiche Markdown dans le dépôt GitHub. Ajoute-en une, corrige une date, propose une photo : avec ton éditeur, Codex, Copilot ou Claude — chaque contribution passe par une pull request relue ensemble.</p>
+   <div class="btns"><span class="btn dark">Ajouter un avion</span><span class="btn light">Voir le code sur GitHub</span><span class="btn light">Guide du contributeur</span></div>
+  </div>
+  <div class="crew">
+   <div class="who"><div class="av" style="background:#13315c">P</div><div><b>Papa</b><small>commandant de bord · 64 fiches</small></div></div>
+   <div class="who"><div class="av" style="background:#f4a259">F</div><div><b>Fiston</b><small>copilote en chef · 58 fiches</small></div></div>
+   <div class="who"><div class="av" style="background:#7a8aa0">🤖</div><div><b>Assistants IA</b><small>Codex · Copilot · Claude — toujours relus</small></div></div>
+  </div>
+ </div>
+</main>
+
+<footer><span>✈ avion.co-libri.org — contenu sous licence CC BY-SA, code sous licence MIT</span><span>Fait avec ♥ en famille · github.com/…/avions</span></footer>
+</body></html>
