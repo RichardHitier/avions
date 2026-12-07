@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 echo "→ Fetching main"
 git fetch --prune origin
 git reset --hard origin/main      # the VPS clone mirrors main
-git log -1 --format='%h · %cd' --date=short > version.txt   # shown in the page footer
+echo "$(git describe --tags --always) · $(git log -1 --format=%cd --date=short)" > version.txt   # shown in the page footer
 
 echo "→ Restarting the service"
 sudo systemctl restart avions

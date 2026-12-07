@@ -169,6 +169,6 @@ footer{background:var(--sky);color:#9fb3cc;padding:22px 64px;font-size:13px;disp
 // version.txt is written by deploy.sh on the server (commit hash and date)
 fetch("version.txt")
   .then(r => (r.ok ? r.text() : ""))
-  .then(v => { if (v.trim()) document.getElementById("version").textContent = " · version " + v.trim(); });
+  .then(v => { if (v.trim()) document.getElementById("version").textContent = " · " + v.trim(); });
 </script>
 </body></html>

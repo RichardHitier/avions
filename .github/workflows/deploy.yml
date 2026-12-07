@@ -6,6 +6,7 @@ name: Deploy to VPS
 on:
   push:
     branches: [main]
+    tags: ['v*']            # pushing a version tag redeploys too
   workflow_dispatch:        # "Run workflow" button to deploy by hand
 
 concurrency:                # never two deployments at once
