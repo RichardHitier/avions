@@ -1,6 +1,7 @@
 name: Deploy to VPS
 
-# On push to main, SSH to the VPS with a dedicated key. On the VPS that key is
+# On push to main, first validate the HTML (job check); only if it passes,
+# SSH to the VPS with a dedicated key (job deploy). On the VPS that key is
 # restricted (authorized_keys command=) to /home/debian/avions/deploy.sh,
 # which updates the clone and restarts the avions service.
 on:
@@ -14,7 +15,15 @@ concurrency:                # never two deployments at once
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML
+        run: npx --yes html-validate index.html
+
   deploy:
+    needs: check            # no deploy if the check fails
     runs-on: ubuntu-latest
     steps:
       - name: Deploy over SSH
