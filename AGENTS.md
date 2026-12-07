@@ -23,6 +23,12 @@ Chaque commit porte une ligne qui nomme l'IA, par exemple :
 
 puis ouvrir http://localhost:8000/ et vérifier que la page s'affiche bien.
 
+Puis valider le HTML, sans erreur, avant chaque push :
+
+    npx --yes html-validate index.html
+
+GitHub lance le même contrôle : s'il échoue, rien n'est mis en ligne.
+
 ## Pousser = mettre en ligne
 Un push sur `main` est en ligne moins d'une minute après
 (`.github/workflows/deploy.yml`). Donc :
@@ -32,7 +38,7 @@ Un push sur `main` est en ligne moins d'une minute après
   plus la ligne `Co-Authored-By`.
 
 ## Ne pas toucher sans l'accord de Richard
-- `deploy.sh`, `.github/workflows/`, `.gitignore`
+- `deploy.sh`, `.github/workflows/`, `.gitignore`, `.htmlvalidate.json`
 - les tags de version (`v0.1.0`…) : c'est Richard qui les pose.
 
 ## Contenu
