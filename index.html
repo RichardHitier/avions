@@ -164,5 +164,11 @@ footer{background:var(--sky);color:#9fb3cc;padding:22px 64px;font-size:13px;disp
  </div>
 </main>
 
-<footer><span>✈ avions.co-libri.org — contenu sous licence CC BY-SA, code sous licence MIT</span><span>Fait avec ♥ en famille · github.com/RichardHitier/avions</span></footer>
+<footer><span>✈ avions.co-libri.org — contenu sous licence CC BY-SA, code sous licence MIT<span id="version"></span></span><span>Fait avec ♥ en famille · github.com/RichardHitier/avions</span></footer>
+<script>
+// version.txt is written by deploy.sh on the server (commit hash and date)
+fetch("version.txt")
+  .then(r => (r.ok ? r.text() : ""))
+  .then(v => { if (v.trim()) document.getElementById("version").textContent = " · version " + v.trim(); });
+</script>
 </body></html>
