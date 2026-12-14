@@ -24,9 +24,12 @@ main{padding:44px 64px}
 h2{font-size:26px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline}
 h2 a{font-size:14px;color:var(--blue);font-weight:normal;text-decoration:none}
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:46px}
-.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-.cat svg{width:100%;height:56px}
-.cat div{margin-top:10px;font-weight:bold;font-size:15px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:14px}
+.cat figure{margin:0}
+.cat img{display:block;width:100%;height:120px;object-fit:cover}
+.cat figcaption{font-size:10px;color:var(--mute);padding:4px 8px 0;text-align:right;line-height:1.3}
+.cat figcaption a{color:inherit}
+.cat div{margin-top:8px;font-weight:bold;font-size:15px}
 .cat small{color:var(--mute);font-size:12px}
 .row{display:grid;grid-template-columns:1.15fr 2fr;gap:28px;margin-bottom:46px}
 .day{background:var(--sky);color:#fff;border-radius:18px;padding:26px;position:relative;overflow:hidden}
@@ -104,12 +107,12 @@ footer{background:var(--sky);color:#9fb3cc;padding:22px 64px;font-size:13px;disp
 <main>
  <h2>Catégories <a>Toutes les catégories →</a></h2>
  <div class="cats">
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#1d6fd8"><use href="#fighter"/></svg><div>Chasseurs</div><small>24 fiches</small></div>
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#13315c"><use href="#liner"/></svg><div>Avions de ligne</div><small>31 fiches</small></div>
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#8a5a2b"><use href="#prop"/></svg><div>Guerre 1939-45</div><small>18 fiches</small></div>
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#6b4f9e"><use href="#biplane"/></svg><div>Pionniers</div><small>12 fiches</small></div>
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#2a8f6a"><use href="#heli"/></svg><div>Hélicoptères</div><small>15 fiches</small></div>
-  <div class="cat"><svg viewBox="0 0 300 100" style="color:#c0662b"><use href="#glider"/></svg><div>Planeurs</div><small>7 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-chasseur.jpg" alt="Un Dassault Rafale en vol" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Kecskemet_2010_Rafale_photo_60.jpg">Golowanow/Konflikty.pl</a> · Attribution</figcaption></figure><div>Chasseurs</div><small>24 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-ligne.jpg" alt="Un Airbus A380 d'Emirates en vol" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:A380_Emirates_A6-EDC.jpg">Quentin Douchet</a> · CC BY-SA 3.0</figcaption></figure><div>Avions de ligne</div><small>31 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-guerre.jpg" alt="Un Supermarine Spitfire en vol" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_Mk_XVI_NR.jpg">Chowells/Diliff</a> · CC BY-SA 2.5</figcaption></figure><div>Guerre 1939-45</div><small>18 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-pionniers.jpg" alt="Le premier vol du Wright Flyer, le 17 décembre 1903" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:First_flight2.jpg">John T. Daniels</a> · domaine public</figcaption></figure><div>Pionniers</div><small>12 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-helicoptere.jpg" alt="Un hélicoptère en vol dans les montagnes du Népal" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Tengboche,_Helicopter_in_flight,_Mountains_of_Nepal.jpg">Vyacheslav Argenberg</a> · CC BY 4.0</figcaption></figure><div>Hélicoptères</div><small>15 fiches</small></div>
+  <div class="cat"><figure><img src="images/cat-planeur.jpg" alt="Un planeur SZD-50 Puchacz en vol au-dessus des monts Gorce" width="480" height="240" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:SZD-50_Puchacz_glider_(SP-4015)_over_Turbacz_peak_in_the_Gorce_Mountains,_20241019_1055_6213.jpg">Jakub Hałun</a> · CC BY 4.0</figcaption></figure><div>Planeurs</div><small>7 fiches</small></div>
  </div>
 
  <div class="row">
