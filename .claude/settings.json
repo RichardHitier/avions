@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git fetch -q origin && git checkout -q dev && git merge -q --ff-only origin/dev"
+          }
+        ]
+      }
+    ]
+  }
+}
