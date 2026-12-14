@@ -4,26 +4,30 @@ name: Deploy to VPS
 # SSH to the VPS with a dedicated key (job deploy). On the VPS that key is
 # restricted (authorized_keys command=) to /home/debian/avions/deploy.sh,
 # which updates the clone and restarts the avions service.
+# Pull requests to main only run the check, never the deploy.
+
 on:
   push:
     branches: [main]
     tags: ['v*']            # pushing a version tag redeploys too
+  pull_request:             # validate the HTML of every PR to main
+    branches: [main]
   workflow_dispatch:        # "Run workflow" button to deploy by hand
-
-concurrency:                # never two deployments at once
-  group: deploy-vps
-  cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Validate HTML
         run: npx --yes html-validate index.html
 
   deploy:
     needs: check            # no deploy if the check fails
+    if: github.event_name != 'pull_request'   # a PR never deploys
+    concurrency:            # never two deployments at once
+      group: deploy-vps
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Deploy over SSH
