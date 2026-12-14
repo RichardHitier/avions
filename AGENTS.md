@@ -18,27 +18,46 @@ Chaque commit porte une ligne qui nomme l'IA, par exemple :
   et les commentaires du code sont en anglais.
 
 ## Voir le site avant de pousser
+L'aperçu de référence est GitHub Pages (voir ci-dessous). Sur un ordinateur,
+on peut aussi voir le site en local :
 
     python3 -m http.server 8000
 
 puis ouvrir http://localhost:8000/ et vérifier que la page s'affiche bien.
 
-Puis valider le HTML, sans erreur, avant chaque push :
+Partout, même sans ordinateur, valider le HTML, sans erreur, avant chaque push :
 
     npx --yes html-validate index.html
 
-GitHub lance le même contrôle : s'il échoue, rien n'est mis en ligne.
+GitHub lance le même contrôle (`check`) sur chaque pull request : s'il
+échoue, impossible de fusionner dans `main`.
 
-## Pousser = mettre en ligne
-Un push sur `main` est en ligne moins d'une minute après
-(`.github/workflows/deploy.yml`). Donc :
-- vérifier en local avant chaque push ;
-- petits commits, un sujet à la fois ;
-- message de commit : une ligne en anglais, 50 caractères maximum,
-  plus la ligne `Co-Authored-By`.
+## Les branches et la mise en ligne
+- `main` = production (https://avions.co-libri.org/). Elle est protégée :
+  jamais de push direct, seulement des pull requests, et `check` doit passer.
+- `dev` = aperçu. GitHub Pages la publie sur
+  https://richardhitier.github.io/avions/ environ une minute après chaque push.
+  Le numéro de version en bas de page n'y apparaît pas : c'est normal.
+- Une pull request ne met rien en ligne ; seule la fusion dans `main` le fait.
+
+Le circuit :
+- Toujours travailler sur `dev`. Ne jamais pousser sur `main`.
+- Au début de chaque session : se mettre à jour depuis `origin/dev`, puis
+  y fusionner `origin/main` si `main` a avancé.
+- Si la session est sur une branche à elle (par exemple `claude/…`),
+  pousser le travail sur `dev` ; si c'est impossible, ouvrir une pull
+  request vers `dev`.
+- Petits commits, un sujet à la fois. Message : une ligne en anglais,
+  50 caractères maximum, plus la ligne `Co-Authored-By`.
+- Après chaque push sur `dev`, donner à l'humain le lien de l'aperçu et
+  lui rappeler de forcer le rechargement (Ctrl+Maj+R).
+- Pour mettre en ligne : seulement quand l'humain le demande, ouvrir une
+  pull request `dev` → `main`. Titre et description courts, en français,
+  qui disent ce qui change pour le lecteur du site.
 
 ## Ne pas toucher sans l'accord de Richard
-- `deploy.sh`, `.github/workflows/`, `.gitignore`, `.htmlvalidate.json`
+- `AGENTS.md`, `deploy.sh`, `.github/workflows/`, `.gitignore`,
+  `.htmlvalidate.json`
 - les tags de version (`v0.1.0`…) : c'est Richard qui les pose.
 
 ## Contenu
