@@ -1,1 +1,2 @@
 @AGENTS.md
+@AGENTGREG.md
